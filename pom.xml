@@ -4,11 +4,11 @@
     <parent>
         <artifactId>plugins</artifactId>
         <groupId>org.igniterealtime.openfire</groupId>
-        <version>5.0.0-beta</version>
+        <version>5.0.3-jakarta-29012026</version>
     </parent>
     <groupId>org.igniterealtime.openfire.plugins</groupId>
     <artifactId>jsxc</artifactId>
-    <version>4.4.0.3</version>
+    <version>v4.4.0.3-jakarta-07022026</version>
     <name>JSXC</name>
     <description>Adds the (third-party) JSXC web client to Openfire.</description>
     <build>
@@ -19,8 +19,15 @@
             </plugin>
             <!-- Compiles the Openfire Admin Console JSP pages. -->
             <plugin>
-                <groupId>org.eclipse.jetty.ee8</groupId>
-                <artifactId>jetty-ee8-jspc-maven-plugin</artifactId>
+                <groupId>org.eclipse.jetty.ee9</groupId>
+                <artifactId>jetty-ee9-jspc-maven-plugin</artifactId>
+                <dependencies>
+                    <dependency>
+                        <groupId>org.eclipse.jdt</groupId>
+                        <artifactId>ecj</artifactId>
+                        <version>3.36.0</version> <!-- Update ECJ version -->
+                    </dependency>
+                </dependencies>
             </plugin>
         </plugins>
     </build>
